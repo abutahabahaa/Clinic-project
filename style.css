@@ -88,6 +88,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .sidebar nav ul {
@@ -112,6 +113,7 @@ body {
 
 .sidebar nav ul li a i {
     font-size: 1.2rem;
+    flex-shrink: 0;
 }
 
 .sidebar nav ul li a:hover,
@@ -172,6 +174,7 @@ body {
     border-radius: 50px;
     font-size: 0.9rem;
     font-weight: bold;
+    display: inline-block;
 }
 
 .hero-img {
@@ -1015,51 +1018,128 @@ summary::-webkit-details-marker {
 
 /* ============================================================
    14. استجابة الجوال (Responsive)
+   نقاط التوقف:
+   ≥ 1400px  شاشات كبيرة جداً
+     1200px  لابتوب عادي
+      992px  تابلت أفقي  ← Sidebar أيقونات فقط
+      768px  تابلت عمودي ← عناصر تتكدس
+      480px  جوال متوسط
+      360px  جوال صغير جداً
    ============================================================ */
 
-/* شاشات متوسطة — تقليص الـ Sidebar */
+/* ----------------------------------------------------------
+   شاشات كبيرة جداً (1400px+)
+   ---------------------------------------------------------- */
+@media (min-width: 1400px) {
+    .main-content {
+        padding: 3rem 5rem;
+    }
+
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .pricing-card {
+        width: 340px;
+    }
+
+    .hero-creative,
+    .hero-why {
+        padding: 5rem;
+    }
+}
+
+/* ----------------------------------------------------------
+   لابتوب عادي (max-width: 1200px)
+   ---------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .pricing-card {
+        width: 270px;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .solution-image img {
+        height: 280px;
+    }
+}
+
+/* ----------------------------------------------------------
+   تابلت أفقي (max-width: 992px)
+   الـ Sidebar يتقلص لأيقونات فقط
+   ---------------------------------------------------------- */
 @media (max-width: 992px) {
+
+    /* الشريط الجانبي */
     .sidebar {
-        width: 80px;
-        padding: 1rem 0.5rem;
+        width: 70px;
+        padding: 1.5rem 0.5rem;
     }
 
     .logo-area {
         font-size: 0;
         padding: 0;
         justify-content: center;
+        margin-bottom: 2rem;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
     }
 
     .sidebar nav ul li a {
         justify-content: center;
+        padding: 12px;
         gap: 0;
     }
 
+    .sidebar nav ul li a span {
+        display: none;
+    }
+
     .sidebar nav ul li a i {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
     }
 
+    /* المحتوى الرئيسي */
     .main-content {
-        margin-right: 80px;
-        padding: 1.5rem;
+        margin-right: 70px;
+        padding: 2rem;
     }
 
+    /* Hero جميع الصفحات */
     .hero-creative,
     .hero-why,
     .solutions-hero,
     .services-header {
         flex-direction: column;
         text-align: center;
-        padding: 2rem;
+        padding: 2.5rem 2rem;
+        gap: 2rem;
+    }
+
+    .hero-content {
+        width: 100%;
     }
 
     .hero-img {
-        margin-top: 2rem;
+        max-width: 100%;
+        margin-top: 1rem;
     }
 
+    .cta-group {
+        justify-content: center;
+    }
+
+    /* الإحصائيات */
     .stats-glow {
         flex-direction: column;
-        gap: 2rem;
+        gap: 1.5rem;
+        padding: 2rem;
     }
 
     .stat-divider {
@@ -1067,52 +1147,429 @@ summary::-webkit-details-marker {
         height: 1px;
     }
 
-    .contact-wrapper,
+    .stat-box h2 {
+        font-size: 2.2rem;
+    }
+
+    /* صفحة تميزنا */
+    .hero-stats {
+        justify-content: center;
+    }
+
     .value-added {
         flex-direction: column;
-    }
-}
-
-/* شاشات صغيرة — جوال */
-@media (max-width: 768px) {
-    .main-title {
-        font-size: 2rem;
+        text-align: center;
+        gap: 2rem;
     }
 
-    .steps-grid {
-        gap: 1.5rem;
+    .value-image img {
+        max-width: 100%;
     }
 
-    .hero-stats {
-        flex-direction: column;
-        gap: 1rem;
+    /* صفحة الخدمات */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
+    /* صفحة الحلول */
     .solution-card,
     .solution-card.reverse {
         flex-direction: column;
         text-align: center;
     }
 
+    .solution-image {
+        min-width: unset;
+        width: 100%;
+    }
+
     .solution-image img {
-        height: 250px;
+        height: 260px;
     }
 
     .solution-features li {
         justify-content: center;
     }
 
+    /* صفحة التسعير */
+    .pricing-grid {
+        gap: 1.5rem;
+    }
+
+    .pricing-card {
+        width: 240px;
+        padding: 2rem 1.2rem;
+    }
+
+    /* صفحة الأكاديمية */
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* التواصل */
+    .contact-glass {
+        padding: 2.5rem;
+    }
+
+    .contact-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+/* ----------------------------------------------------------
+   تابلت عمودي (max-width: 768px)
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+
+    /* عام */
+    .main-content {
+        padding: 1.5rem;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    /* Hero */
+    .hero-creative,
+    .hero-why,
+    .solutions-hero,
+    .services-header {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        margin-bottom: 2rem;
+    }
+
+    /* الإحصائيات */
+    .stats-glow {
+        border-radius: 18px;
+        margin-bottom: 2rem;
+    }
+
+    .stat-box h2 {
+        font-size: 2rem;
+    }
+
+    /* Workflow */
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .step-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .section-head h2 {
+        font-size: 2rem;
+    }
+
+    /* صفحة تميزنا */
+    .hero-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .stat-item {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* صفحة الخدمات */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* صفحة الحلول */
+    .solution-card {
+        padding: 1.5rem;
+        border-radius: 20px;
+        gap: 1.5rem;
+    }
+
+    .solution-image img {
+        height: 220px;
+    }
+
+    .solution-info h2 {
+        font-size: 1.5rem;
+    }
+
+    /* صفحة التسعير */
+    .pricing-header {
+        padding: 2.5rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .pricing-header h1 {
+        font-size: 1.8rem;
+    }
+
     .pricing-grid {
         flex-direction: column;
         align-items: center;
+        gap: 2.5rem;
     }
 
     .pricing-card {
         width: 100%;
-        max-width: 360px;
+        max-width: 400px;
     }
 
+    /* الخطة المميزة تظهر أولاً على الجوال */
     .pricing-card.popular {
         transform: scale(1);
+        order: -1;
+    }
+
+    /* صفحة الأكاديمية */
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learn-header {
+        padding: 2.5rem 1.5rem;
+        border-radius: 20px;
+        margin-bottom: 2rem;
+    }
+
+    /* الأسئلة الشائعة */
+    summary {
+        padding: 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    .faq-content {
+        padding: 0 1.2rem 1.2rem;
+    }
+
+    /* التواصل */
+    .contact-glass {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        margin-top: 2rem;
+    }
+
+    .contact-info h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ----------------------------------------------------------
+   جوال متوسط (max-width: 480px)
+   ---------------------------------------------------------- */
+@media (max-width: 480px) {
+
+    /* Sidebar أصغر */
+    .sidebar {
+        width: 56px;
+    }
+
+    .main-content {
+        margin-right: 56px;
+        padding: 1rem;
+    }
+
+    /* Hero */
+    .hero-creative,
+    .hero-why,
+    .solutions-hero,
+    .services-header {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+    }
+
+    .main-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-p {
+        font-size: 0.95rem;
+    }
+
+    /* الأزرار تمتد بالعرض الكامل */
+    .cta-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-glow,
+    .btn-glass,
+    .btn-green {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* الإحصائيات */
+    .stats-glow {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-box h2 {
+        font-size: 1.8rem;
+    }
+
+    .stat-box p {
+        font-size: 0.9rem;
+    }
+
+    /* Workflow */
+    .workflow {
+        padding: 1rem 0 2.5rem;
+    }
+
+    .section-head {
+        margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+        font-size: 1.7rem;
+    }
+
+    .step-num {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    /* صفحة التسعير */
+    .pricing-header {
+        padding: 2rem 1rem;
+        border-radius: 16px;
+    }
+
+    .pricing-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .pricing-card {
+        max-width: 100%;
+        padding: 2rem 1rem;
+        border-radius: 18px;
+    }
+
+    .price {
+        font-size: 2.2rem;
+    }
+
+    .features-list li {
+        font-size: 0.9rem;
+    }
+
+    /* صفحة الحلول */
+    .solution-image img {
+        height: 180px;
+    }
+
+    .step-number {
+        font-size: 2rem;
+    }
+
+    /* التواصل */
+    .contact-glass {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    .creative-form input,
+    .creative-form select,
+    .creative-form textarea {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .btn-send {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* الأكاديمية */
+    .card-image {
+        height: 180px;
+    }
+
+    .card-body {
+        padding: 1.2rem;
+    }
+
+    .card-body h3 {
+        font-size: 1rem;
+    }
+
+    /* الأسئلة الشائعة */
+    summary {
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+}
+
+/* ----------------------------------------------------------
+   جوال صغير جداً (max-width: 360px)
+   الـ Sidebar يختفي كلياً
+   ---------------------------------------------------------- */
+@media (max-width: 360px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-right: 0;
+        padding: 1rem 0.8rem;
+    }
+
+    .main-title {
+        font-size: 1.5rem;
+    }
+
+    .pricing-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .stat-box h2 {
+        font-size: 1.6rem;
+    }
+
+    .section-head h2 {
+        font-size: 1.4rem;
+    }
+
+    .solution-info h2 {
+        font-size: 1.2rem;
+    }
+
+    .contact-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .btn-plan,
+    .btn-glow,
+    .btn-green,
+    .btn-send {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .features-list li {
+        font-size: 0.85rem;
+    }
+
+    .hero-creative,
+    .hero-why,
+    .solutions-hero,
+    .services-header,
+    .pricing-header,
+    .learn-header,
+    .contact-glass {
+        border-radius: 14px;
     }
 }
